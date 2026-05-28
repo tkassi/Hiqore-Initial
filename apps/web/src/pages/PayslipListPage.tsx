@@ -99,12 +99,10 @@ export default function PayslipListPage() {
   const pageCount = Math.ceil(totalRows / pagination.pageSize)
 
   const employeeOptions = useMemo(() => {
-    return (
-      employeesData?.data.map((e) => ({
-        value: e.employeeId,
-        label: `${e.firstName} ${e.birthLastName ?? ""}`.trim(),
-      })) ?? []
-    )
+    return (employeesData?.data ?? []).map((e) => ({
+      value: e.employeeId,
+      label: `${e.firstName} ${e.birthLastName ?? ""}`.trim(),
+    }))
   }, [employeesData])
 
   const filterConfigs: FilterConfig[] = useMemo(
@@ -147,7 +145,7 @@ export default function PayslipListPage() {
 
   const handleGenerateAll = useCallback(() => {
     // Batch generation would need a dedicated endpoint; for now we iterate
-    const activeEmployees = employeesData?.data.filter((e) => e.status === "ACTIVE") ?? []
+    const activeEmployees = (employeesData?.data ?? []).filter((e) => e.status === "ACTIVE")
     activeEmployees.forEach((emp) => {
       generateMutation.mutate({ employeeId: emp.employeeId, month, year })
     })

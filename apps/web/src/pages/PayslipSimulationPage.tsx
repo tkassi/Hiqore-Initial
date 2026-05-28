@@ -40,12 +40,10 @@ export default function PayslipSimulationPage() {
   const { data: employeesData } = useEmployees({ page: 1, pageSize: 100, sort: "firstName:asc" })
 
   const employeeOptions = useMemo(() => {
-    return (
-      employeesData?.data.map((e) => ({
-        value: e.employeeId,
-        label: `${e.firstName} ${e.birthLastName ?? ""}`.trim(),
-      })) ?? []
-    )
+    return (employeesData?.data ?? []).map((e) => ({
+      value: e.employeeId,
+      label: `${e.firstName} ${e.birthLastName ?? ""}`.trim(),
+    }))
   }, [employeesData])
 
   const year = Number(period.split("-")[0])
