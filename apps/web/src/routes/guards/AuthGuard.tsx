@@ -12,6 +12,22 @@ export default function AuthGuard() {
       const state = useAuthStore.getState()
       if (state.accessToken && !state.user && !state.requiresMfa) {
         try {
+          // Validate token is not expired before calling getMe()
+          const tokenParts = state.accessToken.split(".")
+          if (tokenParts.length === 3) {
+            try {
+              const payload = JSON.parse(atob(tokenParts[1]))
+              const exp = payload.exp ? payload.exp * 1000 : Infinity
+              // If token is expired or expiring soon (within 5 minutes), try refresh first
+              if (Date.now() >= exp - 300000) {
+                // Token is expired or expiring soon, refresh it
+                await state.refresh()
+              }
+            } catch {
+              // If payload parsing fails, continue with getMe - apiClient will handle it
+            }
+          }
+
           const profile = await getMe()
           useAuthStore.setState({
             user: profile,

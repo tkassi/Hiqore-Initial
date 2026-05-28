@@ -17,7 +17,6 @@ class ApiError extends Error {
   }
 }
 
-let isRefreshing = false
 let refreshPromise: Promise<void> | null = null
 
 async function refreshAccessToken(): Promise<void> {
@@ -42,7 +41,7 @@ async function refreshAccessToken(): Promise<void> {
     const json = await res.json()
     const data = json.data
     setTokens(data.accessToken, data.refreshToken)
-  } catch {
+  } catch (error) {
     logout()
     window.location.href = "/login"
     throw new ApiError("Session expirée", 401)
@@ -65,12 +64,15 @@ async function getValidAccessToken(): Promise<string | null> {
   }
 
   // Token expired or about to expire, refresh
-  if (!isRefreshing) {
-    isRefreshing = true
-    refreshPromise = refreshAccessToken().finally(() => {
-      isRefreshing = false
-      refreshPromise = null
-    })
+  // Use a semaphore pattern: only one refresh in flight at a time
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        await refreshAccessToken()
+      } finally {
+        refreshPromise = null
+      }
+    })()
   }
 
   await refreshPromise
@@ -104,13 +106,15 @@ export async function apiClient<T = unknown>(
   })
 
   if (res.status === 401 && !skipAuth) {
-    // Try silent refresh once
-    if (!isRefreshing) {
-      isRefreshing = true
-      refreshPromise = refreshAccessToken().finally(() => {
-        isRefreshing = false
-        refreshPromise = null
-      })
+    // Try silent refresh once using semaphore pattern
+    if (!refreshPromise) {
+      refreshPromise = (async () => {
+        try {
+          await refreshAccessToken()
+        } finally {
+          refreshPromise = null
+        }
+      })()
     }
 
     try {
