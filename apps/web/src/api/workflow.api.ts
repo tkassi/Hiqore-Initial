@@ -74,9 +74,17 @@ export function useWorkflowAction() {
   return useMutation({
     mutationFn: executeWorkflowAction,
     onSuccess: () => {
+      // Invalidate workflow-related queries
       queryClient.invalidateQueries({ queryKey: ["workflows"] })
       queryClient.invalidateQueries({ queryKey: ["contracts"] })
       queryClient.invalidateQueries({ queryKey: ["employee"] })
+
+      // Invalidate dependent queries that may be affected by workflow status changes
+      // Workflow actions can affect salary situations and payslips
+      queryClient.invalidateQueries({ queryKey: ["situations"] })
+      queryClient.invalidateQueries({ queryKey: ["payslips"] })
+      queryClient.invalidateQueries({ queryKey: ["employee-payslip-history"] })
+
       toast.success("Action workflow exécutée avec succès")
     },
     onError: (err: Error) => {
