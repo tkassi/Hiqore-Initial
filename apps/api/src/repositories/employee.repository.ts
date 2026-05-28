@@ -129,15 +129,27 @@ export class EmployeeRepository extends BaseRepository {
   async nextEmployeeNumber(tenantId: string): Promise<string> {
     const year = new Date().getFullYear();
     await setTenantContext(this.pgClient, tenantId);
-    const [row] = await this.pgClient<{ last_value: number }[]>`
-      INSERT INTO tenant_employee_sequence (tenant_id, year, last_value)
-      VALUES (${tenantId}, ${year}, 1)
-      ON CONFLICT (tenant_id, year)
-      DO UPDATE SET last_value = tenant_employee_sequence.last_value + 1
-      RETURNING last_value
-    `;
-    const seq = row?.last_value ?? 1;
-    return `EMP-${year}-${String(seq).padStart(4, "0")}`;
+
+    try {
+      const [row] = await this.pgClient<{ last_value: number }[]>`
+        INSERT INTO tenant_employee_sequence (tenant_id, year, last_value)
+        VALUES (${tenantId}, ${year}, 1)
+        ON CONFLICT (tenant_id, year)
+        DO UPDATE SET last_value = tenant_employee_sequence.last_value + 1
+        RETURNING last_value
+      `;
+
+      // Validate that row was returned (ON CONFLICT...RETURNING should always return a row)
+      if (!row || typeof row.last_value !== "number") {
+        throw new Error(`Failed to generate employee sequence for tenant ${tenantId}, year ${year}`);
+      }
+
+      return `EMP-${year}-${String(row.last_value).padStart(4, "0")}`;
+    } catch (error) {
+      // Log and re-throw with context
+      const message = error instanceof Error ? error.message : "Unknown error";
+      throw new Error(`Employee sequence generation failed for tenant ${tenantId}, year ${year}: ${message}`);
+    }
   }
 
   async create(data: EmployeeCreateInput, tenantId: string, createdBy: string, employeeNumber: string) {
