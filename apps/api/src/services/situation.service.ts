@@ -5,6 +5,7 @@ import { computeGrossTotal, computeSeniorityBonus } from "../utils/payroll.js";
 import type { AuditContext } from "./audit-trail.service.js";
 import { AuditTrailService } from "./audit-trail.service.js";
 import type { CustomFieldsService } from "./custom-fields.service.js";
+import type { DashboardService } from "./dashboard.service.js";
 
 export class SituationService {
   constructor(
@@ -12,6 +13,7 @@ export class SituationService {
     private readonly contractRepo: ContractRepository,
     private readonly customFieldsService: CustomFieldsService,
     private readonly auditTrail: AuditTrailService,
+    private readonly dashboardService: DashboardService,
   ) {}
 
   async listByContract(ctrId: string, tenantId: string) {
@@ -67,6 +69,9 @@ export class SituationService {
       created.sitId,
       AuditTrailService.serializeRow(created as unknown as Record<string, unknown>),
     );
+
+    // Invalidate dashboard cache when situation is created
+    await this.dashboardService.invalidateDashboardCache(tenantId);
 
     return created;
   }
@@ -133,6 +138,9 @@ export class SituationService {
         AuditTrailService.serializeRow(created as unknown as Record<string, unknown>),
       );
     }
+
+    // Invalidate dashboard cache when situation is updated
+    await this.dashboardService.invalidateDashboardCache(tenantId);
 
     return created;
   }

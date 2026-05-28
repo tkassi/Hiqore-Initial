@@ -155,7 +155,14 @@ class Parser {
       if (op !== "*" && op !== "/") break;
       this.pos++;
       const right = this.parseUnary();
-      left = op === "*" ? left * right : left / right;
+      if (op === "/") {
+        if (right === 0) {
+          throw new Error("Division by zero in formula");
+        }
+        left = left / right;
+      } else {
+        left = left * right;
+      }
     }
     return left;
   }

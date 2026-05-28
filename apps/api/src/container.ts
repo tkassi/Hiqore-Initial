@@ -65,7 +65,8 @@ export function createContainer(
 
   const auditTrail = new AuditTrailService(auditRepo);
   const authService = new AuthService(authRepo, auditRepo, keys, env);
-  const employeeService = new EmployeeService(employeeRepo, auditTrail);
+  const dashboardService = new DashboardService(dashboardRepo, env);
+  const employeeService = new EmployeeService(employeeRepo, auditTrail, dashboardService);
   const workflowService = new WorkflowService(workflowRepo, env);
   const customFieldsService = new CustomFieldsService(tenantFieldRepo);
   const contractService = new ContractService(
@@ -74,14 +75,15 @@ export function createContainer(
     workflowService,
     customFieldsService,
     auditTrail,
+    dashboardService,
   );
   const situationService = new SituationService(
     situationRepo,
     contractRepo,
     customFieldsService,
     auditTrail,
+    dashboardService,
   );
-  const dashboardService = new DashboardService(dashboardRepo, env);
   const payslipService = new PayslipService(
     payslipRepo,
     payslipRuleRepo,

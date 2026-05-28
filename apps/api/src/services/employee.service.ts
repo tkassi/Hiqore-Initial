@@ -6,11 +6,13 @@ import type {
 import type { EmployeeRepository } from "../repositories/employee.repository.js";
 import type { AuditContext } from "./audit-trail.service.js";
 import { AuditTrailService } from "./audit-trail.service.js";
+import type { DashboardService } from "./dashboard.service.js";
 
 export class EmployeeService {
   constructor(
     private readonly employeeRepo: EmployeeRepository,
     private readonly auditTrail: AuditTrailService,
+    private readonly dashboardService: DashboardService,
   ) {}
 
   async findMany(tenantId: string, query: EmployeeListQuery) {
@@ -59,6 +61,9 @@ export class EmployeeService {
       AuditTrailService.serializeRow(created as unknown as Record<string, unknown>),
     );
 
+    // Invalidate dashboard cache when new employee is created
+    await this.dashboardService.invalidateDashboardCache(tenantId);
+
     return created;
   }
 
@@ -97,6 +102,9 @@ export class EmployeeService {
       AuditTrailService.serializeRow(updated as unknown as Record<string, unknown>),
     );
 
+    // Invalidate dashboard cache when employee is updated
+    await this.dashboardService.invalidateDashboardCache(tenantId);
+
     return updated;
   }
 
@@ -117,6 +125,9 @@ export class EmployeeService {
       employeeId,
       AuditTrailService.serializeRow(beforeDetail.employee as unknown as Record<string, unknown>),
     );
+
+    // Invalidate dashboard cache when employee is deleted
+    await this.dashboardService.invalidateDashboardCache(tenantId);
 
     return deleted;
   }

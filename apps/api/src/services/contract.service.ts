@@ -7,6 +7,7 @@ import type { AuditContext } from "./audit-trail.service.js";
 import { AuditTrailService } from "./audit-trail.service.js";
 import type { CustomFieldsService } from "./custom-fields.service.js";
 import type { WorkflowService } from "./workflow.service.js";
+import type { DashboardService } from "./dashboard.service.js";
 
 type ContractRow = NonNullable<Awaited<ReturnType<ContractRepository["findById"]>>>;
 
@@ -17,6 +18,7 @@ export class ContractService {
     private readonly workflowService: WorkflowService,
     private readonly customFieldsService: CustomFieldsService,
     private readonly auditTrail: AuditTrailService,
+    private readonly dashboardService: DashboardService,
   ) {}
 
   maskContract(contract: ContractRow, role: UserRole) {
@@ -87,10 +89,14 @@ export class ContractService {
       );
       const refreshed = await this.contractRepo.findById(created.contractId, tenantId);
       if (refreshed) {
+        // Invalidate dashboard cache when contract is created
+        await this.dashboardService.invalidateDashboardCache(tenantId);
         return this.maskContract(refreshed, audit.userRole);
       }
     }
 
+    // Invalidate dashboard cache when contract is created
+    await this.dashboardService.invalidateDashboardCache(tenantId);
     return this.maskContract(created, audit.userRole);
   }
 
@@ -144,6 +150,9 @@ export class ContractService {
       AuditTrailService.serializeRow(before as unknown as Record<string, unknown>),
       AuditTrailService.serializeRow(updated as unknown as Record<string, unknown>),
     );
+
+    // Invalidate dashboard cache when contract is updated
+    await this.dashboardService.invalidateDashboardCache(tenantId);
 
     return this.maskContract(updated, audit.userRole);
   }

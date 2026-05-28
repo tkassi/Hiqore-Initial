@@ -4,6 +4,7 @@ import type { Env } from "../config/env.js";
 import { DashboardRepository, parsePeriod } from "../repositories/dashboard.repository.js";
 
 const CACHE_TTL_SECONDS = 300;
+const DASHBOARD_CACHE_PATTERN = "dashboard:*";
 
 export class DashboardService {
   constructor(
@@ -24,6 +25,24 @@ export class DashboardService {
     const data = await this.buildDashboard(tenantId, range);
     await redis.setex(cacheKey, CACHE_TTL_SECONDS, JSON.stringify(data));
     return data;
+  }
+
+  async invalidateDashboardCache(tenantId?: string): Promise<void> {
+    const redis = getRedis(this.env);
+    if (tenantId) {
+      // Invalidate cache for a specific tenant across all periods
+      const pattern = `dashboard:${tenantId}:*`;
+      const keys = await redis.keys(pattern);
+      if (keys.length > 0) {
+        await redis.del(...keys);
+      }
+    } else {
+      // Invalidate all dashboard caches
+      const keys = await redis.keys(DASHBOARD_CACHE_PATTERN);
+      if (keys.length > 0) {
+        await redis.del(...keys);
+      }
+    }
   }
 
   private async buildDashboard(tenantId: string, range: ReturnType<typeof parsePeriod>) {
