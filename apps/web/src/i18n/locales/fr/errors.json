@@ -1,0 +1,9 @@
+{
+  "unauthorized": "Email ou mot de passe incorrect",
+  "forbidden": "Accès interdit",
+  "serverError": "Une erreur est survenue. Veuillez réessayer.",
+  "tooManyRequests": "Trop de tentatives. Veuillez réessayer plus tard.",
+  "notFound": "Page non trouvée",
+  "sessionExpired": "Session expirée",
+  "networkError": "Erreur de connexion"
+}

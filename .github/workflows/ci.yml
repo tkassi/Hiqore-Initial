@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: hiqore
+          POSTGRES_PASSWORD: hiqore
+          POSTGRES_DB: hiqore
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hiqore -d hiqore"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://hiqore:hiqore@localhost:5432/hiqore
+      REDIS_URL: redis://localhost:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate JWT keys
+        run: bash scripts/generate-keys.sh
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Migrate database
+        run: pnpm db:migrate
+        env:
+          DATABASE_URL: postgresql://hiqore:hiqore@localhost:5432/hiqore
+
+      - name: Seed database
+        run: pnpm db:seed
+        env:
+          DATABASE_URL: postgresql://hiqore:hiqore@localhost:5432/hiqore
+
+      - name: Run API tests
+        run: pnpm --filter @hiqore/api test
+        env:
+          DATABASE_URL: postgresql://hiqore:hiqore@localhost:5432/hiqore
+          REDIS_URL: redis://localhost:6379
+          JWT_PRIVATE_KEY_PATH: ./apps/api/keys/private.pem
+          JWT_PUBLIC_KEY_PATH: ./apps/api/keys/public.pem
+
+      - name: Build
+        run: pnpm build

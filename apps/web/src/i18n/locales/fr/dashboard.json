@@ -1,0 +1,28 @@
+{
+  "title": "Tableau de bord RH",
+  "employees": "Gestion des salariés",
+  "kpi": {
+    "total": "Effectif total",
+    "newHires": "Entrées du mois",
+    "departures": "Sorties du mois",
+    "turnover": "Taux turnover"
+  },
+  "charts": {
+    "byDepartment": "Répartition par département",
+    "byContractType": "Répartition par type de contrat"
+  },
+  "tables": {
+    "recentHires": "Dernières embauches",
+    "upcomingEnds": "Fins de CDD à venir (30j)",
+    "name": "Nom",
+    "position": "Poste",
+    "date": "Date",
+    "dept": "Dépt",
+    "endDate": "Fin",
+    "type": "Type",
+    "noHires": "Aucune embauche récente",
+    "noEndDates": "Aucune fin de CDD à venir"
+  },
+  "trend": "vs mois préc.",
+  "period": "Période"
+}

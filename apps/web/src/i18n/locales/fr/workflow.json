@@ -1,0 +1,22 @@
+{
+  "step_saisie": "Saisie",
+  "step_valid_n1": "Validation N+1",
+  "step_valid_drh": "Validation DRH",
+  "step_signe": "Signature",
+  "step_done": "Terminé",
+  "action_approve": "Approuver",
+  "action_reject": "Rejeter",
+  "action_sign": "Signer",
+  "action_submit": "Soumettre",
+  "action_ask_info": "Demander info",
+  "rejectTitle": "Motif du rejet",
+  "rejectDesc": "Veuillez indiquer le motif du rejet. Cette information sera communiquée au demandeur.",
+  "rejectPlaceholder": "Motif du rejet...",
+  "noAction": "Aucune action disponible pour votre rôle sur cette étape.",
+  "inProgress": "Workflow en cours",
+  "locked": "Contrat en cours de validation — Les modifications sont désactivées jusqu'à la fin du workflow.",
+  "history": "Historique des actions",
+  "slaOverdue": "SLA dépassé",
+  "dueDate": "Échéance",
+  "actor": "Acteur"
+}

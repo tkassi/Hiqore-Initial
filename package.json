@@ -1,0 +1,22 @@
+{
+  "name": "hiqore-banking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:api": "pnpm --filter @hiqore/api dev",
+    "dev:web": "pnpm --filter @hiqore/web dev",
+    "build": "pnpm -r build",
+    "db:migrate": "pnpm --filter @hiqore/db migrate",
+    "db:seed": "pnpm --filter @hiqore/db seed",
+    "db:studio": "pnpm --filter @hiqore/db studio",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

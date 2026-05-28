@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #e8eef5;
+  --color-primary-100: #c5d5e8;
+  --color-primary-200: #9eb8d8;
+  --color-primary-300: #779bc8;
+  --color-primary-400: #5984bc;
+  --color-primary-500: #1b3a6b;
+  --color-primary-600: #17325c;
+  --color-primary-700: #13294d;
+  --color-primary-800: #0f213e;
+  --color-primary-900: #0b182f;
+
+  --color-secondary-50: #eaf4fb;
+  --color-secondary-100: #cbe3f4;
+  --color-secondary-200: #a9d0ec;
+  --color-secondary-300: #87bde4;
+  --color-secondary-400: #6dafe0;
+  --color-secondary-500: #2e86c1;
+  --color-secondary-600: #2872a5;
+  --color-secondary-700: #225e89;
+  --color-secondary-800: #1c4a6d;
+  --color-secondary-900: #163651;
+
+  --color-accent-50: #fdf6e3;
+  --color-accent-100: #f9e8b8;
+  --color-accent-200: #f5d98d;
+  --color-accent-300: #f1cb62;
+  --color-accent-400: #edc04a;
+  --color-accent-500: #e8b339;
+  --color-accent-600: #c59930;
+  --color-accent-700: #a27f27;
+  --color-accent-800: #7f651e;
+  --color-accent-900: #5c4b15;
+
+  --color-danger-50: #fbeaea;
+  --color-danger-100: #f5c6cb;
+  --color-danger-200: #eea0a8;
+  --color-danger-300: #e77a85;
+  --color-danger-400: #e15d6a;
+  --color-danger-500: #dc3545;
+  --color-danger-600: #bb2d3b;
+  --color-danger-700: #9a2531;
+  --color-danger-800: #791d27;
+  --color-danger-900: #58151d;
+
+  --color-success-50: #eaf6ec;
+  --color-success-100: #c5e9cb;
+  --color-success-200: #9ddba7;
+  --color-success-300: #75cd83;
+  --color-success-400: #57c268;
+  --color-success-500: #28a745;
+  --color-success-600: #228e3b;
+  --color-success-700: #1c7531;
+  --color-success-800: #165c27;
+  --color-success-900: #10431d;
+
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #2e86c1;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+.dark {
+  --color-background: #0f172a;
+  --color-foreground: #f8fafc;
+  --color-card: #1e293b;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #1e293b;
+  --color-popover-foreground: #f8fafc;
+  --color-muted: #334155;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #334155;
+  --color-input: #334155;
+  --color-ring: #2e86c1;
+}

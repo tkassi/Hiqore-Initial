@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:5173",
+      "localStorage": [
+        {
+          "name": "hiqore-lang",
+          "value": "fr"
+        },
+        {
+          "name": "hiqore-auth",
+          "value": "{\"state\":{\"accessToken\":\"eyJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6InJoMUBoaXFvcmUuY29tIiwicm9sZSI6IlJIX0dFU1RJT05OQUlSRSIsInRlbmFudElkIjoidGVuYW50LWRlbW8tMSIsImVtcGxveWVlSWQiOm51bGwsInR5cGUiOiJhY2Nlc3MiLCJzdWIiOiI4YmZiYWRhYS0wOTRiLTRlMzEtYWI0Zi1jY2ZlNzk0MWZmYzMiLCJpYXQiOjE3Nzk1ODgzODIsImV4cCI6MTc3OTU4OTI4Mn0.iCQmMm_XDmjQ-zKiwCI2FPTq5iP-AIraPMIlIFJ08fxvhJ3Vw9dM0Mx-gh3R0wTpLROsIg4TWfv6QbGR2K-wHdvjAy_Zl-sXWH0nOgFWYBj0kHAtYEZ1xZbmddvKdmozr44ivF8p5763XSqk8jXZPrFTqrKkffUgnuwJjKTkDn3kdJrqmb3DU96_KODz73u2XGyAKN_Ve5Tjk2rjv8bKv1yvC9CQzcl2nSC6d9nhORCa0EUQ-VL4VFg5gtIkKoODZ79o97DVUMBd_0xXjDKyDMehYBV6UNVznZ9j-x66devA0BUOK-0ExWubYBXj6d3WRGi-HBbg0LHsfhlDwcDOGw\",\"refreshToken\":\"eyJhbGciOiJSUzI1NiJ9.eyJ0eXBlIjoicmVmcmVzaCIsImp0aSI6ImNmNTU1MGY5LTBjYjktNGQ0MC1iZDJlLTJkOGJkNmY3Y2U4YiIsInN1YiI6IjhiZmJhZGFhLTA5NGItNGUzMS1hYjRmLWNjZmU3OTQxZmZjMyIsImlhdCI6MTc3OTU4ODM4MiwiZXhwIjoxNzgwMTkzMTgyfQ.sON_fHKHBznBpZmUqn7lzPYlW2d2Wob6j5n7oLiIuomzNAuR0sfuj-MaiJ8ZDRVv4RmmPKyOOGtYj3QcL5ApN_E41C3SAnXn_E06tVMcRfA9iVUjsukpeFEplAgfc9qHXBU_P5pjvpniX-cXDU7aWcJK3X39R6qyj7SIk0_kbxZpUc6wa0UfzSW3zAqg3aa_INvaboDkuBY7AaqLfka_m3kJR1e6buvvciC5-EiG881cFv_2IwTop-vhOEIR2_9YcZkhruCIwgspTipqSQMowhbO5iFFRlfqdyc9mAJzeYtPEnMxSQLY18mcptAW0O_oEh8UjxDugg5dwmmBHlMVpw\",\"tenantId\":\"tenant-demo-1\"},\"version\":0}"
+        },
+        {
+          "name": "hiqore-theme",
+          "value": "light"
+        }
+      ]
+    }
+  ]
+}
