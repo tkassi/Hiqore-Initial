@@ -17,10 +17,16 @@ export default function AuthGuard() {
           if (tokenParts.length === 3) {
             try {
               const payload = JSON.parse(atob(tokenParts[1]))
-              const exp = payload.exp ? payload.exp * 1000 : Infinity
-              // If token is expired or expiring soon (within 5 minutes), try refresh first
-              if (Date.now() >= exp - 300000) {
-                // Token is expired or expiring soon, refresh it
+              // Validate exp claim exists and is valid
+              if (payload.exp && typeof payload.exp === "number") {
+                const exp = payload.exp * 1000
+                // If token is expired or expiring soon (within 5 minutes), try refresh first
+                if (Date.now() >= exp - 300000) {
+                  // Token is expired or expiring soon, refresh it
+                  await state.refresh()
+                }
+              } else {
+                // Missing or invalid exp claim - try refresh anyway
                 await state.refresh()
               }
             } catch {

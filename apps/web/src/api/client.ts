@@ -52,15 +52,24 @@ async function getValidAccessToken(): Promise<string | null> {
   const { accessToken } = useAuthStore.getState()
   if (!accessToken) return null
 
-  // Simple expiry check (JWT payload)
+  // Validate JWT expiry claim
   try {
     const payload = JSON.parse(atob(accessToken.split(".")[1]))
-    const exp = payload.exp ? payload.exp * 1000 : Infinity
+
+    // Validate that exp claim exists and is a valid number
+    if (!payload.exp || typeof payload.exp !== "number") {
+      // Missing or invalid exp claim - token is malformed, treat as expired
+      throw new Error("JWT missing or invalid exp claim")
+    }
+
+    const exp = payload.exp * 1000
+    // Token valid if expiration is more than 30 seconds away
     if (Date.now() < exp - 30000) {
       return accessToken
     }
   } catch {
-    return accessToken
+    // If JWT parsing fails or validation fails, trigger refresh
+    // (catch block intentionally silent to proceed with refresh below)
   }
 
   // Token expired or about to expire, refresh
