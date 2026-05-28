@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { EmployeeRepository } from "../../src/repositories/employee.repository.js";
+import type { DashboardService } from "../../src/services/dashboard.service.js";
 import { EmployeeService } from "../../src/services/employee.service.js";
 import { auditContext, createAuditTrailMock } from "../helpers/mocks.js";
 
 describe("EmployeeService", () => {
   let employeeRepo: EmployeeRepository;
+  let dashboardService: DashboardService;
   let service: EmployeeService;
 
   const employeeRow = {
@@ -27,7 +29,11 @@ describe("EmployeeService", () => {
       softDelete: vi.fn().mockResolvedValue({ ...employeeRow, status: "LEFT" }),
     } as unknown as EmployeeRepository;
 
-    service = new EmployeeService(employeeRepo, createAuditTrailMock());
+    dashboardService = {
+      invalidateDashboardCache: vi.fn().mockResolvedValue(undefined),
+    } as unknown as DashboardService;
+
+    service = new EmployeeService(employeeRepo, createAuditTrailMock(), dashboardService);
   });
 
   it("lists employees with pagination meta", async () => {

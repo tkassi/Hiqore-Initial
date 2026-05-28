@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ContractRepository } from "../../src/repositories/contract.repository.js";
 import type { SituationRepository } from "../../src/repositories/situation.repository.js";
 import type { CustomFieldsService } from "../../src/services/custom-fields.service.js";
+import type { DashboardService } from "../../src/services/dashboard.service.js";
 import { SituationService } from "../../src/services/situation.service.js";
 import { auditContext, createAuditTrailMock } from "../helpers/mocks.js";
 
@@ -9,6 +10,7 @@ describe("SituationService (SCD2)", () => {
   let situationRepo: SituationRepository;
   let contractRepo: ContractRepository;
   let customFieldsService: CustomFieldsService;
+  let dashboardService: DashboardService;
   let service: SituationService;
 
   const contract = {
@@ -64,11 +66,16 @@ describe("SituationService (SCD2)", () => {
       validateCustomFields: vi.fn().mockResolvedValue({}),
     } as unknown as CustomFieldsService;
 
+    dashboardService = {
+      invalidateDashboardCache: vi.fn().mockResolvedValue(undefined),
+    } as unknown as DashboardService;
+
     service = new SituationService(
       situationRepo,
       contractRepo,
       customFieldsService,
       createAuditTrailMock(),
+      dashboardService,
     );
   });
 
